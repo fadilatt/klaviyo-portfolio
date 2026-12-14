@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Klaviyo email marketing and ecommerce retention support for Shopify and DTC brands. Lifecycle flows, campaigns, segmentation and retention strategy.">
+  <title>Fadilat Isamot | Klaviyo & Ecommerce Retention Specialist</title>
+  <style>
+    :root {
+      --ink: #18231f;
+      --muted: #64716b;
+      --paper: #f7f8f5;
+      --white: #ffffff;
+      --green: #244b3c;
+      --lime: #d8f078;
+      --line: #e3e9e2;
+      --soft: #edf2eb;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding:24px 0; gap:24px; }
+    .brand { font-weight:800; letter-spacing:-.04em; font-size:1.08rem; }
+    .brand span { color:var(--green); }
+    .navlinks { display:flex; gap:26px; align-items:center; color:#53615a; font-size:.9rem; }
+    .navlinks a:hover { color:var(--green); }
+    .nav-cta, .btn { display:inline-flex; align-items:center; justify-content:center; border-radius:999px; padding:13px 20px; font-weight:700; font-size:.9rem; transition:.2s ease; }
+    .nav-cta, .btn-dark { background:var(--green); color:white; }
+    .nav-cta:hover, .btn-dark:hover { background:#173629; transform:translateY(-1px); }
+    .btn-light { border:1px solid #bdc9bf; color:var(--ink); background:transparent; }
+    .btn-light:hover { background:white; }
+    .hero { padding:82px 0 88px; display:grid; grid-template-columns:1.2fr .8fr; gap:60px; align-items:center; }
+    .eyebrow { color:var(--green); text-transform:uppercase; letter-spacing:.16em; font-size:.72rem; font-weight:800; }
+    h1 { font-family:var(--serif); font-size:clamp(3.1rem, 6.2vw, 5.6rem); line-height:.99; letter-spacing:-.055em; font-weight:500; margin:20px 0 24px; max-width:760px; }
+    h1 em { color:var(--green); font-style:italic; }
+    .hero-copy { color:#59665f; font-size:1.08rem; max-width:590px; }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+    .micro { margin-top:24px; color:#77827c; font-size:.82rem; }
+    .visual { min-height:430px; border-radius:28px; background:var(--green); position:relative; overflow:hidden; padding:28px; color:white; display:flex; align-items:flex-end; }
+    .visual:before { content:""; position:absolute; width:360px; height:360px; border-radius:50%; background:var(--lime); top:-105px; right:-105px; }
+    .visual:after { content:""; position:absolute; width:230px; height:230px; border:1px solid rgba(255,255,255,.3); border-radius:50%; top:45px; right:45px; }
+    .visual-card { position:relative; z-index:1; width:100%; padding:24px; border:1px solid rgba(255,255,255,.25); border-radius:18px; background:rgba(255,255,255,.1); backdrop-filter:blur(8px); }
+    .visual-card small { color:#dce8df; text-transform:uppercase; letter-spacing:.12em; font-size:.68rem; }
+    .visual-card h2 { font-family:var(--serif); font-size:2.2rem; font-weight:400; line-height:1.05; margin:12px 0 16px; }
+    .flow { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:.76rem; color:#f1f6f1; }
+    .flow span { padding:7px 10px; border:1px solid rgba(255,255,255,.3); border-radius:30px; }
+    section { padding:86px 0; }
+    .section-head { max-width:700px; margin-bottom:38px; }
+    h2.section-title { font-family:var(--serif); font-weight:500; font-size:clamp(2.3rem,4vw,3.7rem); letter-spacing:-.045em; line-height:1.05; margin:12px 0 16px; }
+    .lead { color:var(--muted); font-size:1.02rem; }
+    .problem-grid, .service-grid, .work-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .problem, .service, .work-card { background:var(--white); border:1px solid var(--line); border-radius:18px; padding:25px; }
+    .number { color:#8a9a8f; font-size:.76rem; font-weight:800; letter-spacing:.12em; }
+    .problem h3, .service h3, .work-card h3 { margin:15px 0 9px; font-size:1.12rem; letter-spacing:-.02em; }
+    .problem p, .service p, .work-card p { color:var(--muted); margin:0; font-size:.92rem; }
+    .band { background:var(--soft); }
+    .service-grid { grid-template-columns:repeat(2,1fr); }
+    .service { min-height:190px; }
+    .service .icon { width:38px; height:38px; display:grid; place-items:center; border-radius:12px; background:#e8f1d0; color:var(--green); font-weight:800; }
+    .split { display:grid; grid-template-columns:.85fr 1.15fr; gap:70px; align-items:start; }
+    .capabilities { display:grid; grid-template-columns:1fr 1fr; gap:0 26px; border-top:1px solid var(--line); }
+    .capability { padding:17px 0; border-bottom:1px solid var(--line); color:#45534b; font-size:.94rem; }
+    .capability:before { content:"↗"; color:var(--green); font-weight:800; margin-right:10px; }
+    .work-card { padding:0; overflow:hidden; }
+    .work-art { min-height:175px; padding:24px; display:flex; align-items:flex-end; background:#e8eee5; }
+    .work-art.dark { background:#263f34; color:white; }
+    .work-art.gold { background:#e8dfcb; }
+    .work-art .mock { width:100%; padding:18px; background:rgba(255,255,255,.8); border-radius:12px; color:var(--ink); font-size:.78rem; }
+    .work-art.dark .mock { background:rgba(255,255,255,.12); color:white; }
+    .work-body { padding:22px; }
+
+    .portfolio-gallery { grid-template-columns:repeat(2,1fr); }
+    .portfolio-image-link { display:block; position:relative; background:#e8eee5; overflow:hidden; min-height:230px; }
+    .portfolio-image { display:block; width:100%; height:260px; object-fit:contain; background:#edf1eb; transition:transform .25s ease; }
+    .portfolio-image-link:hover .portfolio-image { transform:scale(1.025); }
+    .image-open { position:absolute; right:12px; bottom:12px; background:rgba(24,35,31,.88); color:#fff; padding:7px 11px; border-radius:30px; font-size:.72rem; font-weight:700; }
+
+    .tag { display:inline-block; font-size:.7rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--green); background:#eef4e5; padding:6px 9px; border-radius:30px; }
+    .note { margin-top:18px; padding:15px 17px; border-left:3px solid #9ab15d; background:#f1f4ed; color:#5c685f; font-size:.85rem; }
+    .process { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; counter-reset:steps; }
+    .step { border-top:1px solid #cbd5cc; padding-top:20px; }
+    .step strong { display:block; color:var(--green); font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; margin-bottom:12px; }
+    .step h3 { margin:0 0 8px; font-size:1.05rem; }
+    .step p { margin:0; color:var(--muted); font-size:.9rem; }
+    .about { background:var(--green); color:white; }
+    .about .eyebrow { color:var(--lime); }
+    .about .lead { color:#d3dfd7; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+    .credential-list { display:grid; gap:12px; }
+    .credential { padding:15px 17px; border:1px solid rgba(255,255,255,.22); border-radius:12px; color:#edf4ef; font-size:.9rem; }
+    .contact { background:#e9f0e5; text-align:center; }
+    .contact .section-head { margin:0 auto 28px; }
+    .contact h2 { max-width:760px; margin-left:auto; margin-right:auto; }
+    .contact-actions { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+    footer { padding:28px 0; color:#718078; font-size:.82rem; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    @media (max-width:800px) {
+      .navlinks { display:none; }
+      .hero, .split, .about-grid { grid-template-columns:1fr; gap:34px; }
+      .hero { padding:55px 0 65px; }
+      .visual { min-height:340px; }
+      .problem-grid, .work-grid, .portfolio-gallery { grid-template-columns:1fr; }
+      .service-grid { grid-template-columns:1fr 1fr; }
+      .process { grid-template-columns:1fr 1fr; }
+      section { padding:65px 0; }
+    }
+    @media (max-width:520px) {
+      .wrap { width:min(100% - 32px, 1120px); }
+      .nav { padding:18px 0; }
+      .nav-cta { padding:10px 14px; font-size:.8rem; }
+      h1 { font-size:3.25rem; }
+      .service-grid, .capabilities, .process, .portfolio-gallery { grid-template-columns:1fr; }
+      .hero-actions .btn { width:100%; }
+      .visual { min-height:310px; padding:18px; }
+      .visual-card h2 { font-size:1.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#top">FADILAT <span>ISAMOT.</span></a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#services">Services</a><a href="#work">Selected work</a><a href="#process">Process</a><a href="#about">About</a>
+    </nav>
+    <a class="nav-cta" href="https://www.linkedin.com/in/fadiilat-isamot-klaviyoexpert/" target="_blank" rel="noopener">Let's talk <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">Klaviyo · Email marketing · Customer retention</div>
+        <h1>Turn more first-time buyers into <em>customers who come back.</em></h1>
+        <p class="hero-copy">I help Shopify and DTC brands build thoughtful email experiences that welcome subscribers, recover missed purchases and keep customers engaged beyond the first order.</p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="https://www.linkedin.com/in/fadiilat-isamot-klaviyoexpert/" target="_blank" rel="noopener">Discuss your email strategy ↗</a>
+          <a class="btn btn-light" href="#work">Explore selected work</a>
+        </div>
+        <p class="micro">Klaviyo-focused support for growing ecommerce teams · Working with brands internationally</p>
+      </div>
+      <div class="visual" aria-label="Illustration of an ecommerce email customer journey">
+        <div class="visual-card">
+          <small>A better customer journey</small>
+          <h2>From first hello<br>to the next order.</h2>
+          <div class="flow"><span>Welcome</span><b>→</b><span>Purchase</span><b>→</b><span>Post-purchase</span><b>→</b><span>Repeat</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">The opportunity</div>
+          <h2 class="section-title">Your next sale may already be in your customer list.</h2>
+          <p class="lead">Acquiring customers takes investment. A well-planned email programme helps you make more of the attention, trust and customer relationships you have already earned.</p>
+        </div>
+        <div class="problem-grid">
+          <article class="problem"><div class="number">01 / CAPTURE</div><h3>New subscribers need a reason to buy</h3><p>Turn sign-ups into a useful first interaction with a welcome journey that introduces your brand and products.</p></article>
+          <article class="problem"><div class="number">02 / CONVERT</div><h3>Interested shoppers leave without ordering</h3><p>Use timely, relevant abandoned-cart, checkout and browse journeys to bring shoppers back to the products they considered.</p></article>
+          <article class="problem"><div class="number">03 / RETAIN</div><h3>The relationship shouldn't end at checkout</h3><p>Support the post-purchase experience and create thoughtful reasons for customers to return when it makes sense.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">What I can help with</div>
+          <h2 class="section-title">Practical Klaviyo support across the customer lifecycle.</h2>
+          <p class="lead">From getting the foundations right to improving the journeys that support repeat purchases.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service"><div class="icon">01</div><h3>Klaviyo setup & optimisation</h3><p>Account configuration, Shopify integration, list and signup foundations, and a more organised email setup.</p></article>
+          <article class="service"><div class="icon">02</div><h3>Lifecycle automation</h3><p>Welcome, browse abandonment, abandoned cart and checkout, post-purchase, replenishment and win-back flows.</p></article>
+          <article class="service"><div class="icon">03</div><h3>Email campaign management</h3><p>Campaign planning, audience selection, email build, quality assurance and ongoing optimisation.</p></article>
+          <article class="service"><div class="icon">04</div><h3>Segmentation & personalisation</h3><p>Use customer behaviour and lifecycle signals to make messages more relevant to different audiences.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap split">
+        <div>
+          <div class="eyebrow">How I think about retention</div>
+          <h2 class="section-title">Good email marketing is more than sending another discount.</h2>
+          <p class="lead">The goal is to make every message feel timely, useful and connected to the customer's experience with your brand.</p>
+        </div>
+        <div class="capabilities">
+          <div class="capability">Customer lifecycle mapping</div>
+          <div class="capability">Flow strategy and build</div>
+          <div class="capability">Signup and welcome experience</div>
+          <div class="capability">Cart and checkout recovery</div>
+          <div class="capability">Post-purchase communication</div>
+          <div class="capability">Replenishment and win-back</div>
+          <div class="capability">Campaign planning and QA</div>
+          <div class="capability">Segmentation and targeting</div>
+          <div class="capability">Shopify–Klaviyo integration</div>
+          <div class="capability">Deliverability fundamentals</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Selected work</div>
+          <h2 class="section-title">A closer look at the email experiences I build.</h2>
+          <p class="lead">Explore selected campaign designs, signup forms and lifecycle automation work across ecommerce brands and categories.</p>
+        </div>
+        <div class="work-grid portfolio-gallery">
+          
+          <article class="work-card">
+            <a class="portfolio-image-link" href="https://drive.google.com/file/d/1fcp_nKpacjONjhdJniZeYBz4G8bdypu8/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open 1. Solvera Product Campaign.png in Google Drive">
+              <img class="portfolio-image" src="https://drive.google.com/thumbnail?id=1fcp_nKpacjONjhdJniZeYBz4G8bdypu8&sz=w1200" alt="Solvera Product Campaign portfolio screenshot" loading="lazy">
+              <span class="image-open">View full image ↗</span>
+            </a>
+            <div class="work-body"><span class="tag">Campaign design</span><h3>Solvera Product Campaign</h3><p>Selected portfolio sample. Open the image to view the full project detail.</p></div>
+          </article>
+          <article class="work-card">
+            <a class="portfolio-image-link" href="https://drive.google.com/file/d/194x95j-HvE7-jLPsMZ5Xh-MHd6cbtT-m/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open 2. Site Abandonment Email Flow setup.png in Google Drive">
+              <img class="portfolio-image" src="https://drive.google.com/thumbnail?id=194x95j-HvE7-jLPsMZ5Xh-MHd6cbtT-m&sz=w1200" alt="Site Abandonment Flow portfolio screenshot" loading="lazy">
+              <span class="image-open">View full image ↗</span>
+            </a>
+            <div class="work-body"><span class="tag">Lifecycle automation</span><h3>Site Abandonment Flow</h3><p>Selected portfolio sample. Open the image to view the full project detail.</p></div>
+          </article>
+          <article class="work-card">
+            <a class="portfolio-image-link" href="https://drive.google.com/file/d/1h1woGzUbKSVukG4nqv6kiNhw45c8owxi/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open 3. Site Abandonment Flow(Email 1).png in Google Drive">
+              <img class="portfolio-image" src="https://drive.google.com/thumbnail?id=1h1woGzUbKSVukG4nqv6kiNhw45c8owxi&sz=w1200" alt="Site Abandonment — Email 1 portfolio screenshot" loading="lazy">
+              <span class="image-open">View full image ↗</span>
+            </a>
+            <div class="work-body"><span class="tag">Automated email design</span><h3>Site Abandonment — Email 1</h3><p>Selected portfolio sample. Open the image to view the full project detail.</p></div>
+          </article>
+          <article class="work-card">
+            <a class="portfolio-image-link" href="https://drive.google.com/file/d/1yuadmV38CKmJ-kBgYvLrTPGFl_6labvk/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open 4. Site Abandonment (email 2 flow).png in Google Drive">
+              <img class="portfolio-image" src="https://drive.google.com/thumbnail?id=1yuadmV38CKmJ-kBgYvLrTPGFl_6labvk&sz=w1200" alt="Site Abandonment — Email 2 portfolio screenshot" loading="lazy">
+              <span class="image-open">View full image ↗</span>
+            </a>
+            <div class="work-body"><span class="tag">Automated email design</span><h3>Site Abandonment — Email 2</h3><p>Selected portfolio sample. Open the image to view the full project detail.</p></div>
+          </article>
+          <article class="work-card">
+            <a class="portfolio-image-link" href="https://drive.google.com/file/d/17NxzeKVS5imp85g1NQ5t9Jr8rVahxH9q/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open 5. BROWSE ABANDONMENT FLOWS – Figma.png in Google Drive">
+              <img class="portfolio-image" src="https://drive.google.com/thumbnail?id=17NxzeKVS5imp85g1NQ5t9Jr8rVahxH9q&sz=w1200" alt="Browse Abandonment Flow portfolio screenshot" loading="lazy">
+              <span class="image-open">View full image ↗</span>
+            </a>
+            <div class="work-body"><span class="tag">Lifecycle automation</span><h3>Browse Abandonment Flow</h3><p>Selected portfolio sample. Open the image to view the full project detail.</p></div>
+          </article>
+          <article class="work-card">
+            <a class="portfolio-image-link" href="https://drive.google.com/file/d/1R4tevZYcqLU2WXV3ygP1O4tevcl3APKo/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open 6. Browse abandonment flow (EMAIL design 1).png in Google Drive">
+              <img class="portfolio-image" src="https://drive.google.com/thumbnail?id=1R4tevZYcqLU2WXV3ygP1O4tevcl3APKo&sz=w1200" alt="Browse Abandonment — Email 1 portfolio screenshot" loading="lazy">
+              <span class="image-open">View full image ↗</span>
+            </a>
+            <div class="work-body"><span class="tag">Automated email design</span><h3>Browse Abandonment — Email 1</h3><p>Selected portfolio sample. Open the image to view the full project detail.</p></div>
+          </article>
+          <article class="work-card">
+            <a class="portfolio-image-link" href="https://drive.google.com/file/d/1lJL_RwXhj-uvnpkLP3XK76u-OpFmznTK/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open 7. Gruns Email Redesign.png in Google Drive">
+              <img class="portfolio-image" src="https://drive.google.com/thumbnail?id=1lJL_RwXhj-uvnpkLP3XK76u-OpFmznTK&sz=w1200" alt="Grüns Email Redesign portfolio screenshot" loading="lazy">
+              <span class="image-open">View full image ↗</span>
+            </a>
+            <div class="work-body"><span class="tag">Email redesign</span><h3>Grüns Email Redesign</h3><p>Selected portfolio sample. Open the image to view the full project detail.</p></div>
+          </article>
+          <article class="work-card">
+            <a class="portfolio-image-link" href="https://drive.google.com/file/d/1Ygfrv3R2K_gjCSg0gvHa_jTvbwRu4ox9/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open 8.MANCAVE campaign Redesign.png in Google Drive">
+              <img class="portfolio-image" src="https://drive.google.com/thumbnail?id=1Ygfrv3R2K_gjCSg0gvHa_jTvbwRu4ox9&sz=w1200" alt="MANCAVE Campaign Redesign portfolio screenshot" loading="lazy">
+              <span class="image-open">View full image ↗</span>
+            </a>
+            <div class="work-body"><span class="tag">Campaign redesign</span><h3>MANCAVE Campaign Redesign</h3><p>Selected portfolio sample. Open the image to view the full project detail.</p></div>
+          </article>
+          <article class="work-card">
+            <a class="portfolio-image-link" href="https://drive.google.com/file/d/1FGMFwv745Tvz7Yy_ytyaob-VFmmATFfG/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open 9. Noura Email Campaign Design.PNG in Google Drive">
+              <img class="portfolio-image" src="https://drive.google.com/thumbnail?id=1FGMFwv745Tvz7Yy_ytyaob-VFmmATFfG&sz=w1200" alt="Noura Email Campaign portfolio screenshot" loading="lazy">
+              <span class="image-open">View full image ↗</span>
+            </a>
+            <div class="work-body"><span class="tag">Campaign design</span><h3>Noura Email Campaign</h3><p>Selected portfolio sample. Open the image to view the full project detail.</p></div>
+          </article>
+          <article class="work-card">
+            <a class="portfolio-image-link" href="https://drive.google.com/file/d/1_G_GJSpkPWtjJAeZvA81FrCfFSw74Me_/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open 10. PureGLOW Pop up form Design.png in Google Drive">
+              <img class="portfolio-image" src="https://drive.google.com/thumbnail?id=1_G_GJSpkPWtjJAeZvA81FrCfFSw74Me_&sz=w1200" alt="PureGLOW Popup Form portfolio screenshot" loading="lazy">
+              <span class="image-open">View full image ↗</span>
+            </a>
+            <div class="work-body"><span class="tag">Signup form design</span><h3>PureGLOW Popup Form</h3><p>Selected portfolio sample. Open the image to view the full project detail.</p></div>
+          </article>
+          <article class="work-card">
+            <a class="portfolio-image-link" href="https://drive.google.com/file/d/1W9EwtNgS2_rYVyWNeWdRr7vaEiF2H6cD/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open Cafe Lirena Email Campaign Design.png in Google Drive">
+              <img class="portfolio-image" src="https://drive.google.com/thumbnail?id=1W9EwtNgS2_rYVyWNeWdRr7vaEiF2H6cD&sz=w1200" alt="Cafe Lirena Email Campaign portfolio screenshot" loading="lazy">
+              <span class="image-open">View full image ↗</span>
+            </a>
+            <div class="work-body"><span class="tag">Campaign design</span><h3>Cafe Lirena Email Campaign</h3><p>Selected portfolio sample. Open the image to view the full project detail.</p></div>
+          </article>
+          <article class="work-card">
+            <a class="portfolio-image-link" href="https://drive.google.com/file/d/1NQ-ubmULwndk45d5ibydOBg4kyxOxQIu/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open FORGEFUEL & BRAND EMAIL DESIGN.png in Google Drive">
+              <img class="portfolio-image" src="https://drive.google.com/thumbnail?id=1NQ-ubmULwndk45d5ibydOBg4kyxOxQIu&sz=w1200" alt="FORGEFUEL Brand Email portfolio screenshot" loading="lazy">
+              <span class="image-open">View full image ↗</span>
+            </a>
+            <div class="work-body"><span class="tag">Email design</span><h3>FORGEFUEL Brand Email</h3><p>Selected portfolio sample. Open the image to view the full project detail.</p></div>
+          </article>
+          <article class="work-card">
+            <a class="portfolio-image-link" href="https://drive.google.com/file/d/1OJN5LVivAwi_Oudt9HI6lOFqnEi8M28N/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open Herbar Pop up form design.png in Google Drive">
+              <img class="portfolio-image" src="https://drive.google.com/thumbnail?id=1OJN5LVivAwi_Oudt9HI6lOFqnEi8M28N&sz=w1200" alt="Herbar Popup Form portfolio screenshot" loading="lazy">
+              <span class="image-open">View full image ↗</span>
+            </a>
+            <div class="work-body"><span class="tag">Signup form design</span><h3>Herbar Popup Form</h3><p>Selected portfolio sample. Open the image to view the full project detail.</p></div>
+          </article>
+          <article class="work-card">
+            <a class="portfolio-image-link" href="https://drive.google.com/file/d/1r9vQ6IKJtxPLXFE2wGfJrF_qFpt70RfS/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open Nuvique Email Campaign setup.png in Google Drive">
+              <img class="portfolio-image" src="https://drive.google.com/thumbnail?id=1r9vQ6IKJtxPLXFE2wGfJrF_qFpt70RfS&sz=w1200" alt="Nuvique Email Campaign portfolio screenshot" loading="lazy">
+              <span class="image-open">View full image ↗</span>
+            </a>
+            <div class="work-body"><span class="tag">Campaign setup</span><h3>Nuvique Email Campaign</h3><p>Selected portfolio sample. Open the image to view the full project detail.</p></div>
+          </article>
+          <article class="work-card">
+            <a class="portfolio-image-link" href="https://drive.google.com/file/d/1hZh-UTPpnMh43YzYXNv7Zu0qUFpKYqeG/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open Rowing blazers email design.png in Google Drive">
+              <img class="portfolio-image" src="https://drive.google.com/thumbnail?id=1hZh-UTPpnMh43YzYXNv7Zu0qUFpKYqeG&sz=w1200" alt="Rowing Blazers Email Design portfolio screenshot" loading="lazy">
+              <span class="image-open">View full image ↗</span>
+            </a>
+            <div class="work-body"><span class="tag">Email design</span><h3>Rowing Blazers Email Design</h3><p>Selected portfolio sample. Open the image to view the full project detail.</p></div>
+          </article>
+          <article class="work-card">
+            <a class="portfolio-image-link" href="https://drive.google.com/file/d/1dYC5iTluykqaX2a92XS9KDFAk8s4fAyI/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open Saki Skincare Email Design.JPG in Google Drive">
+              <img class="portfolio-image" src="https://drive.google.com/thumbnail?id=1dYC5iTluykqaX2a92XS9KDFAk8s4fAyI&sz=w1200" alt="Saki Skincare Email Design portfolio screenshot" loading="lazy">
+              <span class="image-open">View full image ↗</span>
+            </a>
+            <div class="work-body"><span class="tag">Beauty & skincare</span><h3>Saki Skincare Email Design</h3><p>Selected portfolio sample. Open the image to view the full project detail.</p></div>
+          </article>
+        </div>
+        <div class="note">These are portfolio samples, not claims of client revenue results. Project screenshots open from the shared Google Drive folder.</div>
+        <p style="margin-top:22px"><a class="btn btn-light" href="https://drive.google.com/drive/folders/1sYr59tFPc8a1LAlBwcIsz_bviTSWMwn_?usp=sharing" target="_blank" rel="noopener">Browse the complete portfolio folder ↗</a></p>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">A clear working process</div>
+          <h2 class="section-title">Focused work. Clear communication. No guesswork.</h2>
+        </div>
+        <div class="process">
+          <div class="step"><strong>Step 01</strong><h3>Understand</h3><p>We discuss your store, goals, current email setup and the customer journey.</p></div>
+          <div class="step"><strong>Step 02</strong><h3>Identify</h3><p>I review the priorities and recommend the most useful improvements or build scope.</p></div>
+          <div class="step"><strong>Step 03</strong><h3>Implement</h3><p>I build or optimise the agreed flows, campaigns and account elements in Klaviyo.</p></div>
+          <div class="step"><strong>Step 04</strong><h3>Review</h3><p>We check the work, confirm functionality and identify sensible next steps.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <div class="eyebrow">A little about me</div>
+          <h2 class="section-title">A specialist partner for the work happening after the click.</h2>
+          <p class="lead">I'm Fadilat Isamot, an ecommerce retention and Klaviyo specialist supporting Shopify and direct-to-consumer brands with email strategy, lifecycle automation and campaign execution.</p>
+          <p class="lead">My approach is practical: understand the customer journey, build the right foundations, and make email a more intentional part of the customer experience.</p>
+        </div>
+        <div class="credential-list">
+          <div class="credential">Klaviyo-focused email marketing and lifecycle automation</div>
+          <div class="credential">Lifecycle automation planning and flow design</div>
+          <div class="credential">Campaign design, setup and quality assurance</div>
+          <div class="credential">Signup form and customer journey design</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Let's make email work harder</div>
+          <h2 class="section-title">Have a Shopify store and want to improve your customer journeys?</h2>
+          <p class="lead">Tell me what you're working on. We can identify where Klaviyo can better support your customer experience and retention goals.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-dark" href="https://www.linkedin.com/in/fadiilat-isamot-klaviyoexpert/" target="_blank" rel="noopener">Start a conversation on LinkedIn ↗</a>
+          <a class="btn btn-light" href="#work">View selected work</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Fadilat Isamot · Klaviyo & Ecommerce Retention</span>
+      <span>Shopify · Klaviyo · Customer lifecycle</span>
+    </div>
+  </footer>
+</body>
+</html>
